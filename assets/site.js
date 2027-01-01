@@ -37,7 +37,7 @@ if ($("beans")) $("beans").innerHTML = [[3,12,30,20],[38,6,24,70],[47,82,40,-30]
   `<svg class="bean" viewBox="0 0 40 28" style="left:${x}%;top:${y}%;--s:${w}px;--r:${a}deg"><path d="M2 17C1 7 12 0 24 1c7 .5 12 3 14 7-10-1-15 1-20 5S9 18 2 17z"/><path d="M38 11c1 10-10 17-22 16-7-.5-12-3-13-7 10 1 15-1 20-5s9-5 15-4z"/></svg>`).join("");
 
 /* ---- Posters ---- */
-const artHtml = p => `<div class="art">${p.art.map(([src, x, y, w, round], i) => `<img${round ? ` class="round"` : ""} src="assets/${esc(src)}" alt="" style="left:${x}%;bottom:${y}%;width:${w}%;--n:${i}">`).join("")}${p.art[0][0].includes("cappuccino") ? `<span class="steam"><i></i><i></i><i></i></span>` : ""}</div>`;
+const artHtml = (p, how = "lazy") => `<div class="art">${p.art.map(([src, x, y, w, round], i) => `<img${round ? ` class="round"` : ""} ${how === "hold" ? "data-src" : "src"}="assets/${esc(src)}"${how === "lazy" ? ' loading="lazy"' : ""} decoding="async" alt="" style="left:${x}%;bottom:${y}%;width:${w}%;--n:${i}">`).join("")}${p.art[0][0].includes("cappuccino") ? `<span class="steam"><i></i><i></i><i></i></span>` : ""}</div>`;
 if ($("posters")) $("posters").innerHTML = CONFIG.posters.map(p => `<li><article class="poster" style="--c:${esc(p.color)};--ring:${esc(p.ring)}"><div class="ptop"><div class="pbrand"><img src="assets/logo.webp" alt="">The Sacred Bean</div><h3 class="big">${p.big.map(esc).join("<br>")}</h3><p class="side">${esc(p.side)}</p>${artHtml(p)}<div class="badge"><span>${esc(p.badge)}</span></div></div>
   <div class="pbot"><h4>${esc(p.offer || "Try this combo")}</h4><p class="combo"><span>${esc(p.combo[0])}</span><span><i>+</i>${esc(p.combo[1])}</span></p><a href="${esc(p.link)}">${esc(p.button)}</a></div></article></li>`).join("");
 
@@ -45,13 +45,15 @@ if ($("posters")) $("posters").innerHTML = CONFIG.posters.map(p => `<li><article
 document.querySelectorAll(".slider").forEach(box => {
   const cafe = box.dataset.kind === "cafe", list = [...CONFIG.posters.filter(p => p.kind === box.dataset.kind), ...(cafe ? CONFIG.frontSlides : [])];
   const plates = cafe ? CONFIG.frontPlates.map(n => dishes.find(d => d[1] === n)).filter(d => d?.[0]) : [];
-  box.innerHTML = `${cafe ? `<ul class="plates">${plates.map(([p, n], i) => `<li style="--k:${i}"><button aria-label="Enlarge photo: ${esc(n)}"><img src="assets/${esc(p)}" alt=""></button></li>`).join("")}</ul>` : ""}<div class="slides">${list.map(p => `<div class="slide" style="--ring:${esc(p.ring)}"><p class="big">${p.big.map(l => `<span>${esc(l)}</span>`).join(" ")}</p>${artHtml(p)}<div class="words"><p class="sub">${esc(p.side)}</p><div class="row"><a class="btn go" href="${esc(p.link)}">${esc(p.button)}</a><a class="btn" href="${cafe ? "visit.html" : "games.html"}">${cafe ? "Find us" : "All games"}</a></div></div></div>`).join("")}</div>
+  box.innerHTML = `${cafe ? `<ul class="plates">${plates.map(([p, n], i) => `<li style="--k:${i}"><button aria-label="Enlarge photo: ${esc(n)}"><img src="assets/${esc(p)}" alt=""></button></li>`).join("")}</ul>` : ""}<div class="slides">${list.map((p, n) => `<div class="slide" style="--ring:${esc(p.ring)}"><p class="big">${p.big.map(l => `<span>${esc(l)}</span>`).join(" ")}</p>${artHtml(p, n ? "hold" : cafe ? "now" : "lazy")}<div class="words"><p class="sub">${esc(p.side)}</p><div class="row"><a class="btn go" href="${esc(p.link)}">${esc(p.button)}</a><a class="btn" href="${cafe ? "visit.html" : "games.html"}">${cafe ? "Find us" : "All games"}</a></div></div></div>`).join("")}</div>
   <div class="pick2"><span></span><button aria-label="Previous slide">&larr;</button><button></button><button aria-label="Next slide">&rarr;</button></div>`;
   const slides = [...box.querySelector(".slides").children], [count, prev, pause, next] = box.querySelector(".pick2").children;
   let at = 0, turning = !calm, turn;
   const go = i => {
     at = (i + slides.length) % slides.length;
     slides.forEach((x, n) => x.classList.toggle("on", n === at));
+    // pictures for this slide and the next one only, so the page does not fetch all of them up front
+    [slides[at], slides[(at + 1) % slides.length]].forEach(x => x.querySelectorAll("img[data-src]").forEach(img => { img.src = img.dataset.src; img.removeAttribute("data-src"); }));
     count.textContent = `${at + 1} / ${slides.length}`;
     box.parentNode.style.setProperty("--c", list[at].color);
     setTurning(turning);
@@ -66,6 +68,10 @@ document.querySelectorAll(".slider").forEach(box => {
   prev.addEventListener("click", () => go(at - 1));
   next.addEventListener("click", () => go(at + 1));
   pause.addEventListener("click", () => setTurning(!turning));
+  // swipe left or right to change slide on a touch screen
+  let sx = 0, sy = 0;
+  box.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  box.addEventListener("touchend", e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) go(at + (dx < 0 ? 1 : -1)); }, { passive: true });
   go(0);
 });
 
@@ -100,7 +106,7 @@ if ($("menu-list")) {
     $("menu-list").classList.toggle("one", group !== "All");
     $("menu-list").innerHTML = Object.entries(CONFIG.menu).filter(([g]) => group === "All" || g === group).map(([g, list]) => {
       const [photo, color] = CONFIG.menuLook[g] || ["", "#6B321D"];
-      return `<article class="board" style="--c:${esc(color)}"><header><h2>${esc(g)}</h2>${photo ? `<img src="assets/${esc(photo)}" alt="" width="190" height="190">` : ""}</header><ul>${list.map(([, n, text, , diet]) =>
+      return `<article class="board" style="--c:${esc(color)}"><header><h2>${esc(g)}</h2>${photo ? `<img src="assets/${esc(photo)}" alt="" width="190" height="190" loading="lazy" decoding="async">` : ""}</header><ul>${list.map(([, n, text, , diet]) =>
         `<li><div><h3>${esc(n)}</h3>${mark(diet)}</div><p>${esc(text)}</p></li>`).join("")}</ul></article>`;
     }).join("");
   };
@@ -116,10 +122,10 @@ if ($("menu-list")) {
 
 /* ---- Play ---- */
 const bookUrl = k => waUrl(k ? `Hi, I would like to book ${k} at The Sacred Bean.` : "Hi, I would like to book at The Sacred Bean.");
-if ($("zones")) $("zones").innerHTML = CONFIG.zones.map(z => `<article><img src="${esc(z.photo)}" alt="${esc(z.alt)}"><div class="txt"><h3>${esc(z.title)}</h3><p>${esc(z.text)}</p><a class="btn go" href="${esc(bookUrl(z.book))}" target="_blank" rel="noopener">Book ${esc(z.title)}</a></div></article>`).join("");
+if ($("zones")) $("zones").innerHTML = CONFIG.zones.map((z, i) => `<article><img src="${esc(z.photo)}" alt="${esc(z.alt)}"${i ? ' loading="lazy"' : ""} decoding="async"><div class="txt"><h3>${esc(z.title)}</h3><p>${esc(z.text)}</p><a class="btn go" href="${esc(bookUrl(z.book))}" target="_blank" rel="noopener">Book ${esc(z.title)}</a></div></article>`).join("");
 if ($("games")) {
   const home = $("games").hasAttribute("data-teaser");
-  const showGames = type => { $("games").innerHTML = CONFIG.games.filter(g => home ? g.home : !g.homeOnly && (type === "All" || g.type === type)).map(g => `<li><figure${g.cover ? ' class="box"' : ""}><img src="${esc(g.photo)}" alt="" loading="lazy"></figure><div class="t"><h3>${esc(g.name)}</h3><small>${esc(g.players)}</small><p>${esc(g.text)}</p><a href="${esc(bookUrl(g.book))}" target="_blank" rel="noopener" aria-label="Book ${esc(g.name)}">Book this</a></div></li>`).join(""); };
+  const showGames = type => { $("games").innerHTML = CONFIG.games.filter(g => home ? g.home : !g.homeOnly && (type === "All" || g.type === type)).map(g => `<li><figure${g.cover ? ' class="box"' : ""}><img src="${esc(g.photo)}" alt="" loading="lazy" decoding="async"></figure><div class="t"><h3>${esc(g.name)}</h3><small>${esc(g.players)}</small><p>${esc(g.text)}</p><a href="${esc(bookUrl(g.book))}" target="_blank" rel="noopener" aria-label="Book ${esc(g.name)}">Book this</a></div></li>`).join(""); };
   showGames("All");
   if ($("game-filters")) {
     $("game-filters").innerHTML = ["All", ...new Set(CONFIG.games.map(g => g.type))].map((t, i) => `<button aria-pressed="${!i}">${esc(t)}</button>`).join("");
@@ -252,6 +258,7 @@ if (!calm) {
     c.addEventListener("pointerleave", () => { c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); });
   });
   const strips = [...document.querySelectorAll(".strip p")], cards = [...document.querySelectorAll(".stack article")];
+  const drift = [...document.querySelectorAll(".poster .art, .rule .pic, .stack figure")];
   const bar = document.createElement("div");
   bar.className = "progress";
   bar.setAttribute("aria-hidden", "true");
@@ -264,7 +271,7 @@ if (!calm) {
     if (top && scrollY < innerHeight * 1.3) top.style.setProperty("--y", scrollY);
     strips.forEach((p, i) => { const r = p.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) p.style.transform = `translateX(${(i % 2 ? -1 : 1) * (r.top / innerHeight - .5) * 22 - 14}%)`; });
     cards.forEach((c, i) => { const n = cards[i + 1]; if (n) { const h = c.offsetHeight, gone = Math.min(1, Math.max(0, 1 - (n.getBoundingClientRect().top - c.getBoundingClientRect().top) / h)); c.style.setProperty("--gone", gone.toFixed(3)); } });
-    document.querySelectorAll(".poster .art, .rule .pic, .stack figure").forEach(a => { const r = a.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) a.style.setProperty("--p", ((r.top + r.height / 2) / innerHeight - .5).toFixed(3)); });
+    drift.forEach(a => { const r = a.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) a.style.setProperty("--p", ((r.top + r.height / 2) / innerHeight - .5).toFixed(3)); });
   };
   addEventListener("scroll", () => { if (!due) { due = true; requestAnimationFrame(move); } }, { passive: true });
   move();
