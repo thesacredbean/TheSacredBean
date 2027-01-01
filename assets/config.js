@@ -13,10 +13,10 @@ const CONFIG = {
   lat: 12.8787774, lng: 77.5142027,
   maps: "https://maps.app.goo.gl/6FkPi6QNE1MaZB1JA",
 
-  hoursConfirmed: false,   // STILL NEEDED. Check the times, then set to true.
+  hoursConfirmed: true,    // Confirmed: 10 AM to 10 PM daily.
   hours: {                 // 24-hour clock, India time. Use null for a closed day.
-    Monday: ["08:00","23:00"], Tuesday: ["08:00","23:00"], Wednesday: ["08:00","23:00"], Thursday: ["08:00","23:00"],
-    Friday: ["08:00","23:00"], Saturday: ["08:00","23:00"], Sunday: ["08:00","23:00"]
+    Monday: ["10:00","22:00"], Tuesday: ["10:00","22:00"], Wednesday: ["10:00","22:00"], Thursday: ["10:00","22:00"],
+    Friday: ["10:00","22:00"], Saturday: ["10:00","22:00"], Sunday: ["10:00","22:00"]
   },
 
   // The two big panels on the Games page. price: e.g. "₹150 an hour". Leave "" to hide.
