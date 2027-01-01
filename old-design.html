@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Sacred Bean | Gaming Café in Banashankari 6th Stage, Bengaluru</title>
+<meta name="description" content="The Sacred Bean is a PS5 gaming café near RV College of Architecture, Banashankari 6th Stage, Bengaluru. Order food, play at your table, then pick up a controller.">
+<meta name="theme-color" content="#21130D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Sacred Bean">
+<meta property="og:title" content="The Sacred Bean | Gaming Café in Banashankari 6th Stage, Bengaluru">
+<meta property="og:description" content="Order food, play at your table while it is prepared, then level up on the PS5. Near RV College of Architecture.">
+<meta property="og:locale" content="en_IN">
+<!-- When the domain is known, make this a full address: https://your-domain/assets/share.jpg -->
+<meta property="og:image" content="assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon_io/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon_io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#21130D; --amber:#E9B062; --display:"Marcellus",Georgia,serif; --body:"DM Sans",system-ui,sans-serif;
+  --gut:clamp(20px,5vw,72px); --r:20px; --head:88px;
+}
+/* Dark is the default. .light swaps the same tokens. */
+body,.dark{--bg:#21130D;--card:#2C1B13;--fg:#FBF4EA;--soft:#D3C0AF;--line:#533A2C;--edge:#8E705C;--hl:#E9B062;color-scheme:dark}
+.light{--bg:#FBF6EE;--card:#FFFFFF;--fg:#2B1810;--soft:#6A5143;--line:#E6D8C7;--edge:#96796A;--hl:#8A5211;color-scheme:light}
+.tint{--bg:#F3E9DB}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--head) + 4px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.0625rem/1.65 var(--body);overflow-x:clip}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.14;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,3.5rem)}
+h3{font-size:1.5rem;line-height:1.25}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hl);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--amber);color:var(--ink);padding:12px 18px;border-radius:8px}
+.skip:focus{left:12px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--gut)}
+section{padding-block:clamp(68px,9vw,124px);background:var(--bg);color:var(--fg)}
+.lede{color:var(--soft);max-width:58ch;margin-top:16px;text-wrap:pretty}
+.top{margin-bottom:clamp(30px,4vw,54px)}
+.mid{text-align:center}.mid .lede{margin-inline:auto}
+/* The line and bean from the café's own sign */
+.mid h2::before{content:"";display:block;width:190px;height:22px;margin:0 auto 22px;background:var(--hl);
+  -webkit-mask:var(--bean) center/contain no-repeat;mask:var(--bean) center/contain no-repeat;
+  --bean:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 22'%3E%3Cpath d='M0 10.2h76v1.6H0zM114 10.2h76v1.6h-76z'/%3E%3Cpath d='M82 15c-3-6 5-13 14-13 3 0 6 1 8 2-6 1-8 4-10 7s-6 3-12 4zM108 7c3 6-5 13-14 13-3 0-6-1-8-2 6-1 8-4 10-7s6-3 12-4z'/%3E%3C/svg%3E")}
+mark{background:color-mix(in srgb,var(--hl) 11%,transparent);color:var(--hl);border:1px dashed var(--hl);border-radius:6px;padding:.05em .4em;font:500 .86em/1.5 var(--body);overflow-wrap:anywhere;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:11px 26px;border-radius:99px;border:1.5px solid var(--edge);background:transparent;color:var(--fg);font-weight:700;line-height:1.25;text-decoration:none;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.btn:hover{border-color:var(--hl);color:var(--hl)}
+.btn.main{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.btn.main:hover{background:#F6C680;border-color:#F6C680;color:var(--ink)}
+.light .btn.main{background:#2E1A12;border-color:#2E1A12;color:#FBF4EA}
+.light .btn.main:hover{background:#4A2C1E;border-color:#4A2C1E}
+.btn.wait{cursor:default;color:var(--soft);flex-wrap:wrap}.btn.wait:hover{border-color:var(--edge);color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Header: links either side of a centred logo */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .35s,box-shadow .35s}
+header.solid{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+.bar{position:relative;height:var(--head);display:flex;align-items:center}
+.logo{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:2;border-radius:50%}
+.logo img{width:88px;height:88px;box-shadow:0 6px 22px rgba(0,0,0,.4);border-radius:50%;transition:width .3s,height .3s}
+.solid .logo img{width:68px;height:68px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:150px;width:100%;align-items:center}
+nav ul{display:flex;align-items:center;gap:clamp(18px,2.6vw,40px)}
+nav ul+ul{justify-content:flex-end}
+nav li a:not(.btn){display:block;padding:12px 0;text-decoration:none;font-weight:500}
+nav li a:not(.btn):hover{color:var(--amber)}
+nav .btn{min-height:46px;padding:9px 20px;white-space:nowrap}
+.icon{display:none;width:48px;height:48px;align-items:center;justify-content:center;border:0;background:none;cursor:pointer;z-index:2}
+.icon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Full-screen slides */
+.hero{position:relative;height:100vh;height:100svh;min-height:580px;max-height:1100px;padding:0;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s,visibility 1.1s}
+.slide.on{opacity:1;visibility:visible}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,19,13,.72) 0,rgba(33,19,13,.12) 26%,rgba(33,19,13,.12) 42%,rgba(33,19,13,.93) 100%)}
+.words{position:absolute;z-index:2;inset:auto 0 108px}
+.words .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:24px 48px;align-items:end}
+.words h1,.words .big{font:400 clamp(3rem,7.4vw,6.8rem)/1 var(--display);text-wrap:balance}
+.words p.line{font-size:1.15rem;max-width:36ch;margin-bottom:22px}
+.hero mark{background:rgba(33,19,13,.85)}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;font-weight:500}
+.status i{width:10px;height:10px;border-radius:50%;background:var(--soft)}
+.status.open i{background:#7CDB9B}
+.ctrl{position:absolute;z-index:3;inset:auto 0 26px}
+.ctrl .wrap{display:flex;align-items:center;gap:18px}
+#dots{display:flex;flex:1;gap:8px}
+#dots button{flex:1;height:44px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+#dots i{display:block;width:100%;height:3px;border-radius:3px;background:rgba(251,244,234,.35);overflow:hidden}
+#dots i::after{content:"";display:block;height:100%;width:0;background:var(--amber)}
+#dots [aria-current=true] i::after{width:100%}
+.ctrl .ar{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(251,244,234,.6);background:rgba(33,19,13,.45);cursor:pointer;flex:none;font-size:1.1rem}
+.ctrl .ar:hover{border-color:var(--amber);color:var(--amber)}
+#pause{width:auto;border-radius:99px;padding:0 18px;font-size:1rem;font-weight:500}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px 30px 34px}
+.steps svg{width:170px;height:116px;display:block;margin:0 0 20px -12px}
+.steps p{color:var(--soft);margin-top:10px}
+svg .c{stroke:var(--fg)} svg .a{stroke:var(--hl)} svg .v{stroke:#B49BFB}
+
+.wide{border-radius:var(--r);overflow:hidden;aspect-ratio:16/8;max-width:1000px;margin:clamp(34px,5vw,60px) auto 0;box-shadow:0 26px 60px rgba(43,24,16,.22)}
+
+/* Swipe rows */
+.swipe-top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.arrows{display:flex;gap:10px}
+.arrows button{width:50px;height:50px;border:1.5px solid var(--edge);border-radius:50%;background:transparent;cursor:pointer;font-size:1.1rem}
+.arrows button:hover{border-color:var(--hl);color:var(--hl)}
+.swipe{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 22px;margin-inline:-4px;scrollbar-color:var(--edge) transparent;scrollbar-width:thin}
+.swipe>li{scroll-snap-align:start;flex:none}
+#products>li{width:min(290px,74vw)}
+#products figure{height:320px;border-radius:var(--r);overflow:hidden;background:#EFE1CF}
+#products .cut{display:grid;place-items:center;padding:34px}
+#products .cut img{width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 16px 14px rgba(67,38,22,.28));transition:transform .4s}
+#products li:hover .cut img{transform:translateY(-6px) rotate(-2deg)}
+#products h3{margin-top:16px;font-size:1.3rem}
+#pairs>li{width:min(640px,86vw)}
+#pairs div{display:grid;grid-template-columns:1fr 1fr;gap:6px;height:clamp(220px,27vw,360px);border-radius:var(--r);overflow:hidden}
+#pairs img{min-height:0}
+#pairs h3{margin-top:18px}
+
+/* Feature cards, photo side alternating */
+.zone{display:grid;gap:28px}
+.zone article{display:grid;grid-template-columns:1.15fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;align-items:center}
+.zone figure{height:clamp(250px,32vw,440px);border-radius:16px;overflow:hidden}
+.zone article:nth-child(even) figure{order:2}
+.zone .txt{padding:28px clamp(18px,4vw,60px)}
+.zone h3{font-size:clamp(1.8rem,3vw,2.6rem)}
+.zone p{color:var(--soft);margin:14px 0 26px}
+.slot{height:100%;display:grid;place-content:center;background:var(--bg)}
+
+/* Menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 14px;margin-inline:-4px;scrollbar-width:thin}
+.tabs button,.chips button{white-space:nowrap;flex:none;min-height:48px;padding:10px 19px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.tabs button:hover,.chips button:hover{border-color:var(--hl)}
+.chips [aria-pressed=true],.tabs [aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.menu-grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:14px}
+.menu-grid figure{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden}
+.menu-grid>div{min-width:0}
+.items{display:grid;gap:12px}
+.items li{display:flex;align-items:center;gap:14px;padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:1.1rem}
+.items .price{margin-left:auto;text-align:right}
+.diet{flex:none;width:20px;height:20px;border:2px dashed var(--soft);border-radius:3px;display:grid;place-items:center}
+.diet.veg{border:2px solid #2E8B57}.diet.veg::after{content:"";width:9px;height:9px;border-radius:50%;background:#2E8B57}
+.diet.nonveg{border:2px solid #C4462C}.diet.nonveg::after{content:"";border:5px solid transparent;border-top:0;border-bottom:9px solid #C4462C}
+.key{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:20px;color:var(--soft);font-size:.95rem}
+.key span{display:flex;align-items:center;gap:9px}
+
+/* Food photos */
+.food-chips{justify-content:center;margin-bottom:28px}
+.food{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.food li{aspect-ratio:1}
+.tile{position:relative;display:block;width:100%;height:100%;padding:0;border:0;border-radius:16px;overflow:hidden;cursor:pointer;background:var(--card)}
+.tile img{transition:transform .6s}
+.tile:hover img{transform:scale(1.05)}
+.tile em{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:5px 13px;border-radius:99px;background:rgba(33,19,13,.9);color:#FBF4EA;font-style:normal;font-weight:500;font-size:.9rem;text-align:left}
+
+/* Library */
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.tools input{flex:1 1 240px;border-radius:99px;padding-inline:22px}
+input,select,textarea{width:100%;min-height:50px;padding:11px 15px;background:var(--card);border:1.5px solid var(--edge);border-radius:12px}
+input::placeholder,textarea::placeholder{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.games li{padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.games strong{display:block;font:400 1.45rem/1.3 var(--display)}
+.games span{color:var(--soft);font-size:.96rem}
+.none{color:var(--soft)}.none:not(:empty){padding:24px 0}
+
+/* Pricing */
+.prices{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.prices article{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px 26px;display:flex;flex-direction:column;gap:14px}
+.prices .amt{font:400 1.5rem/1.3 var(--display)}
+.prices p{color:var(--soft)}
+
+/* Booking */
+.book{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,6vw,96px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3vw,40px)}
+form input,form textarea{background:var(--bg)}
+label{display:block;font-weight:500}
+label input,label textarea{margin-top:7px;font-weight:400}
+.full{grid-column:1/-1}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-weight:500;padding:0;margin-bottom:7px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick label{display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 16px;border:1.5px solid var(--edge);border-radius:12px;background:var(--bg);cursor:pointer}
+.pick input{width:20px;min-height:20px;height:20px;margin:0;accent-color:var(--amber)}
+.pick label:has(:checked){border-color:var(--hl)}
+#form-msg:not(:empty){padding:14px 16px;border-radius:12px;border:1.5px solid var(--hl)}
+.facts{margin-top:28px;border-top:1px solid var(--line)}
+.facts li{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Events and groups */
+.events{display:grid;gap:14px}
+.events li{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px 28px;align-items:center;padding:22px 26px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.group{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(56px,8vw,104px)}
+.group figure{border-radius:var(--r);overflow:hidden;aspect-ratio:16/10}
+.group .btn{margin-top:26px}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(130px,17vw,240px);grid-auto-flow:dense;gap:14px}
+.gallery li:nth-child(1){grid-area:span 2/span 2}
+.gallery .tall{grid-row:span 2}
+.gallery .whole .tile{background:#2E1A12}
+.gallery .whole img{object-fit:contain;object-position:50% 25%}
+dialog{border:0;padding:0;background:var(--bg);color:var(--fg);width:min(1040px,94vw);max-height:94vh;border-radius:var(--r)}
+dialog::backdrop{background:rgba(18,9,5,.9)}
+#stage img,#stage video{object-fit:contain;height:auto;max-height:74vh;background:#120905}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px}
+
+/* Questions, visit, footer */
+.faq{display:grid;grid-template-columns:4fr 8fr;gap:clamp(28px,5vw,80px)}
+#faqs{display:grid;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding-inline:24px}
+summary{display:flex;justify-content:space-between;gap:16px;padding:19px 0;cursor:pointer;font:400 1.25rem/1.35 var(--display);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--hl);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:22px;color:var(--soft);max-width:62ch}
+.visit{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(28px,5vw,72px)}
+.visit iframe{width:100%;height:100%;min-height:380px;border:0;border-radius:var(--r);background:var(--card);color-scheme:light}
+address{font-style:normal;font-size:1.15rem;margin:20px 0}
+table{width:100%;border-collapse:collapse;margin:28px 0 20px}
+caption{text-align:left;font:400 1.4rem var(--display);padding-bottom:8px}
+th,td{text-align:left;font-weight:400;padding:9px 0;border-bottom:1px solid var(--line)}
+td{text-align:right;font-variant-numeric:tabular-nums}
+tr.now th,tr.now td{color:var(--hl);font-weight:700}
+.near{color:var(--soft);margin-bottom:26px}
+.reviews{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:clamp(48px,7vw,88px);padding:32px clamp(22px,4vw,48px);background:var(--card);border:1px solid var(--line);border-radius:28px}
+footer{border-top:1px solid var(--line);padding-block:56px 40px}
+.foot{display:grid;grid-template-columns:1.4fr 1.4fr 1fr;gap:36px}
+.foot li{padding:5px 0}.foot li a{display:inline-block;padding:4px 0}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;font:400 1.5rem/1 var(--display);margin-bottom:14px}
+.brand img{width:56px;height:56px}
+.foot p,.copy{color:var(--soft)}
+.copy{margin-top:40px;font-size:.94rem}
+
+/* Intro clip in the corner, shown once the visitor scrolls */
+#mini{position:fixed;z-index:14;right:20px;bottom:20px;width:270px;border-radius:18px;overflow:hidden;background:var(--bg);color:var(--fg);box-shadow:0 0 0 1px var(--line),0 14px 44px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s,transform .35s,visibility .35s}
+#mini.on{opacity:1;visibility:visible;transform:none}
+#mini video{aspect-ratio:16/9;height:auto}
+#mini .more{display:block;width:100%;min-height:46px;border:0;background:var(--amber);color:var(--ink);font-weight:700;cursor:pointer}
+#mini .more:hover{background:#F6C680}
+#mini .x{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+#mini .x span{width:30px;height:30px;border-radius:50%;background:rgba(33,19,13,.88);display:grid;place-items:center;font-size:1.2rem;line-height:1}
+.float{display:none}
+
+@media (max-width:1000px){
+  :root{--head:76px}
+  .icon{display:inline-flex}
+  .bar{justify-content:space-between}
+  .logo img{width:78px;height:78px}.solid .logo img{width:60px;height:60px}
+  .logo{top:8px}
+  nav{display:none;position:absolute;top:0;left:0;right:0;padding:104px var(--gut) 28px;background:var(--bg);border-bottom:1px solid var(--line);max-height:100svh;overflow:auto}
+  nav.on{display:block}
+  nav ul,nav ul+ul{display:block}
+  nav li a:not(.btn){font:400 1.7rem var(--display);padding:11px 0;border-bottom:1px solid var(--line)}
+  nav .btn{width:100%;margin-top:20px;min-height:52px}
+  .prices{grid-template-columns:1fr 1fr}
+  .food{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .words{bottom:92px}
+  .words .wrap{grid-template-columns:1fr;gap:14px}
+  .words h1,.words .big{font-size:clamp(2.9rem,14.5vw,4.4rem)}
+  .words p.line{font-size:1.06rem;margin-bottom:18px}
+  .words .main{flex:1 1 100%}.words .btn{flex-grow:1;padding-inline:14px}
+  .ctrl{bottom:18px}.ctrl .prev,.ctrl .next{display:none}#dots{gap:5px}
+  .slide::after{background:linear-gradient(180deg,rgba(33,19,13,.7) 0,rgba(33,19,13,.05) 24%,rgba(33,19,13,.2) 38%,rgba(33,19,13,.95) 74%)}
+  .steps{grid-template-columns:1fr}
+  .wide{aspect-ratio:4/3}
+  .zone article{grid-template-columns:1fr;padding:12px;border-radius:24px}
+  .zone article:nth-child(even) figure{order:0}
+  .zone .txt{padding:22px 14px 18px}
+  .book,.group,.faq,.visit,.foot,.menu-grid{grid-template-columns:1fr}
+  .events li{grid-template-columns:1fr 1fr}
+  .events li>:first-child,.events li>:last-child{grid-column:1/-1}
+  .food{grid-template-columns:1fr 1fr;gap:10px}
+  .food-chips{justify-content:flex-start}
+  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:32vw;gap:10px}
+  .gallery li:nth-child(1){grid-area:auto/span 2}
+  #mini{left:12px;right:auto;bottom:calc(12px + env(safe-area-inset-bottom));width:144px;border-radius:14px}
+  .float{display:flex;position:fixed;z-index:15;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));box-shadow:0 6px 28px rgba(0,0,0,.5)}
+  .float.hide{display:none}
+}
+@media (max-width:480px){.prices,form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){
+  .slide.on img{animation:drift 8s ease-out both}
+  @keyframes drift{from{transform:scale(1.07)}to{transform:none}}
+  .slide.on .words>*{animation:lift .9s .25s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes lift{from{opacity:0;transform:translateY(28px)}}
+  .playing #dots [aria-current=true] i::after{animation:fill 6s linear both}
+  @keyframes fill{from{width:0}to{width:100%}}
+  @supports (animation-timeline:view()){
+    .top,.steps li,.zone article,.wide,.group{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+    @keyframes rise{from{opacity:.3;transform:translateY(28px)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header id="header">
+  <div class="wrap bar">
+    <a class="icon" data-maps aria-label="Get directions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></a>
+    <a class="logo" href="#main" aria-label="The Sacred Bean, back to top"><img src="assets/logo.webp" alt="" width="88" height="88"></a>
+    <nav id="nav" aria-label="Main">
+      <ul><li><a href="#play">Play</a></li><li><a href="#menu">Menu</a></li><li><a href="#food">Food</a></li><li><a href="#pricing">Pricing</a></li></ul>
+      <ul><li><a href="#events">Events</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#visit">Visit</a></li><li><a class="btn main" href="#book">Book a slot</a></li></ul>
+    </nav>
+    <button class="icon" id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="burger" d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero" role="group" aria-roledescription="carousel" aria-label="Welcome">
+    <div id="slides"></div>
+    <div class="ctrl"><div class="wrap"><button class="ar prev" id="prev" aria-label="Previous slide">&larr;</button><div id="dots"></div><button class="ar" id="pause">Pause</button><button class="ar next" id="next" aria-label="Next slide">&rarr;</button></div></div>
+  </section>
+
+  <section aria-labelledby="how-h" style="padding-block:clamp(48px,6vw,84px)">
+    <div class="wrap">
+      <h2 id="how-h" class="top">Order, play, level up</h2>
+      <ol class="steps">
+        <li>
+          <svg viewBox="0 0 220 150" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="c" d="M30 62h92v34a34 34 0 0 1-34 34H64a34 34 0 0 1-34-34z"/><path class="c" d="M122 72h12a16 16 0 0 1 0 32h-13"/><path class="a" d="M58 44c-9-11 9-15 0-28M82 44c-9-11 9-15 0-28"/><path class="v" d="M168 24h38v106l-9-7-10 7-10-7-9 7z"/><path class="v" d="M178 46h18M178 62h18M178 78h10"/></svg>
+          <h3>Order your food</h3><p>Pick your coffee and something to eat at the counter.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 220 150" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="c" d="M12 130h150"/><path class="c" d="M52 112h66v18H52zM52 76h66v18H52zM52 40h66v18H52zM74 112v18M96 112v18M74 76v18M96 76v18M74 40v18M96 40v18"/><path class="a" d="M58 94h54v18H58zM58 58h54v18H58z"/><path class="v" d="m142 74 50-12 4 17-50 12zM206 58l6-2M208 74l7 2"/></svg>
+          <h3>Play at your table</h3><p>Start a game right where you sit while the food is prepared.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 220 150" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="c" d="M66 36h84c26 0 38 24 44 58 5 30-20 42-36 20l-12-16H70l-12 16C42 136 17 124 22 94c6-34 18-58 44-58z"/><path class="a" d="M70 56v24M58 68h24"/><path class="v" d="m150 48 6 10h-12zM144 80h11v0M168 64l-8 8M160 64l8 8"/><circle class="v" cx="134" cy="69" r="5"/><path class="c" d="M98 52h20"/></svg>
+          <h3>Level up on the PS5</h3><p>Move to a console when you want a longer session.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="light" id="about" aria-labelledby="about-h">
+    <div class="wrap mid">
+      <h2 id="about-h">Come for coffee, stay to play</h2>
+      <p class="lede">A café and gaming lounge next to RV College of Architecture. Take a table, order something, and start a game while you wait.</p>
+      <figure class="wide"><img src="assets/hero-seating.webp" width="1600" height="902" loading="lazy" alt="A long bench and wooden tables against pampas-grass wallpaper"></figure>
+    </div>
+  </section>
+
+  <section class="light tint" id="counter" aria-labelledby="prod-h">
+    <div class="wrap">
+      <div class="top swipe-top"><h2 id="prod-h">From cup to croissant</h2><div class="arrows"><button data-swipe="products" data-dir="-1" aria-label="Previous products">&larr;</button><button data-swipe="products" data-dir="1" aria-label="More products">&rarr;</button></div></div>
+      <ul class="swipe" id="products" tabindex="0" aria-label="Drinks and bakes"></ul>
+    </div>
+  </section>
+
+  <section id="play" aria-labelledby="play-h">
+    <div class="wrap">
+      <div class="top mid"><h2 id="play-h">The gaming zone</h2></div>
+      <div class="zone" id="zone"></div>
+    </div>
+  </section>
+
+  <section class="light" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="top mid"><h2 id="menu-h">The menu</h2><p class="lede">Dine in, or collect it by kerbside pickup. We do not deliver yet.</p></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Menu categories"></div>
+      <div class="menu-grid"><figure><img id="menu-photo" alt="" width="900" height="675" loading="lazy"></figure><div><div id="panel" role="tabpanel" tabindex="0"><ul class="items" id="items"></ul></div>
+      <div class="key"><span><i class="diet veg"></i>Veg</span><span><i class="diet nonveg"></i>Non-veg</span><span id="unset-key"><i class="diet"></i>To be marked</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="light tint" id="food" aria-labelledby="food-h">
+    <div class="wrap">
+      <div class="top mid"><h2 id="food-h">Hungry yet?</h2><p class="lede">Photos are for illustration. The menu lists what is served today.</p></div>
+      <div class="chips food-chips" id="food-filters" role="group" aria-label="Filter food photos"></div>
+      <ul class="food" id="food-list"></ul>
+    </div>
+  </section>
+
+  <section id="games" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="top"><h2 id="games-h">Find your game</h2></div>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Search games" aria-label="Search games">
+        <div class="chips" id="filters" role="group" aria-label="Filter games"></div>
+      </div>
+      <ul class="games" id="game-list"></ul>
+      <p class="none" id="game-none" role="status"></p>
+    </div>
+  </section>
+
+  <section id="pairings" aria-labelledby="pair-h" style="padding-top:0">
+    <div class="wrap">
+      <div class="top swipe-top"><div><h2 id="pair-h">Good food, good game</h2><p class="lede">A few pairing ideas. Check the menu and game list for what is on today.</p></div><div class="arrows"><button data-swipe="pairs" data-dir="-1" aria-label="Previous pairings">&larr;</button><button data-swipe="pairs" data-dir="1" aria-label="More pairings">&rarr;</button></div></div>
+      <ul class="swipe" id="pairs" tabindex="0" aria-label="Pairing ideas"></ul>
+    </div>
+  </section>
+
+  <section class="light" id="pricing" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="top mid"><h2 id="price-h">Pricing and packages</h2></div>
+      <div class="prices" id="prices"></div>
+    </div>
+  </section>
+
+  <section id="book" aria-labelledby="book-h">
+    <div class="wrap book">
+      <div>
+        <h2 id="book-h">Book a slot</h2>
+        <p class="lede">Fill this in and WhatsApp opens with your request ready to send. Your slot is booked once the café replies.</p>
+        <ul class="facts" id="facts"></ul>
+      </div>
+      <form id="form">
+        <label>Name<input name="name" autocomplete="name" required maxlength="80"></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+ \-]{10,16}" title="Enter a phone number with at least 10 digits"></label>
+        <label>Date<input name="date" type="date" required></label>
+        <label>Time<input name="time" type="time" required></label>
+        <label class="full">Number of players<input name="players" type="number" inputmode="numeric" min="1" max="50" value="2" required></label>
+        <fieldset class="full"><legend>What do you want to play?</legend>
+          <div class="pick"><label><input type="radio" name="kind" value="PS5" checked>PS5</label><label><input type="radio" name="kind" value="Table games">Table games</label></div>
+        </fieldset>
+        <label class="full">Notes (optional)<textarea name="notes" rows="3" maxlength="500"></textarea></label>
+        <button class="btn main full">Continue on WhatsApp</button>
+        <p class="full" id="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="light" id="events" aria-labelledby="events-h">
+    <div class="wrap">
+      <div class="top mid"><h2 id="events-h">Events and tournaments</h2></div>
+      <ul class="events" id="event-list"></ul>
+      <div class="group" id="groups">
+        <figure><img src="assets/stock/friends.webp" width="1280" height="854" loading="lazy" alt="Two people holding game controllers in front of a football game"></figure>
+        <div><h2>Bring the whole group</h2><p class="lede">Birthdays, college clubs and team outings. Tell us how many of you there are and what you would like to play.</p><span id="group-btn"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light tint" id="gallery" aria-labelledby="gal-h">
+    <div class="wrap">
+      <div class="top mid"><h2 id="gal-h">Look around our café</h2></div>
+      <ul class="gallery" id="gal"></ul>
+    </div>
+  </section>
+
+  <section class="light" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq"><h2 id="faq-h">House rules and questions</h2><div id="faqs"></div></div>
+  </section>
+
+  <section id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="visit">
+        <div>
+          <h2 id="visit-h">Visit us</h2>
+          <address data-address></address>
+          <p class="near">Look for the lit sign by RV College of Architecture, near Vajarahalli Main Road.<br>Plus Code: <span id="plus"></span></p>
+          <a class="btn main" data-maps>Get directions</a>
+          <table><caption>Opening hours</caption><tbody id="hours"></tbody></table>
+          <p id="hours-note"></p>
+        </div>
+        <iframe id="map" title="Map showing The Sacred Bean" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="reviews">
+        <h3>Been here already? Tell people how it was.</h3>
+        <div class="row"><a class="btn" data-maps>See our reviews on Google</a><a class="btn" data-maps>Leave a review</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="brand" href="#main"><img src="assets/logo.webp" alt="" width="56" height="56">The Sacred Bean</a><p>Café and gaming lounge.<br>Dine-in and kerbside pickup.</p></div>
+      <div><p data-address></p><p id="foot-hours" style="margin-top:12px"></p></div>
+      <ul id="contact"></ul>
+    </div>
+    <p class="copy">© <span id="year"></span> The Sacred Bean. Some food and game photos are for illustration. All game and console names belong to their owners.</p>
+  </div>
+</footer>
+
+<a class="btn main float hide" id="float" href="#book">Book a slot</a>
+
+<aside id="mini" aria-label="Intro video">
+  <video id="mini-video" muted loop playsinline preload="none" poster="assets/intro-poster.webp" src="assets/intro.mp4" aria-hidden="true"></video>
+  <button class="more" id="mini-more">Show more</button>
+  <button class="x" id="mini-close" aria-label="Close intro video"><span aria-hidden="true">&times;</span></button>
+</aside>
+
+<dialog id="box" aria-labelledby="cap"><div id="stage"></div><div class="cap"><span id="cap"></span><button class="btn" id="close">Close</button></div></dialog>
+
+<script>
+/* =====================================================================
+   CONFIG: every detail you need to edit is in this block.
+   Anything in [SQUARE BRACKETS] shows on the page as a dashed amber tag
+   until you replace it. Nothing below the END CONFIG line needs editing.
+   ===================================================================== */
+const CONFIG = {
+  // Front page slides. "hero-room", "hero-pool" and "hero-seating" are your café; the rest are free Unsplash photos.
+  slides: [
+    { photo: "assets/hero-room.webp", title: "Sip. Play. Repeat.", line: "Café and gaming lounge in Banashankari 6th Stage", alt: "Pool table, counter and tables on the wooden café floor" },
+    { photo: "assets/hero-croissant.webp", title: "Something warm with your coffee", line: "Slow mornings start at the counter.", alt: "Croissant dusted with sugar" },
+    { photo: "assets/hero-pool.webp", title: "Rack them up", line: "The pool table is a few steps from your seat.", alt: "Pool table with green cloth and carved legs" },
+    { photo: "assets/hero-burger.webp", title: "Fuel for the next round", line: "Order first. Play while it is prepared.", alt: "Cheeseburger with lettuce and tomato" },
+    { photo: "assets/hero-board.webp", title: "One more game", line: "Bring friends and take a table for the evening.", alt: "Board game with dice and wooden pieces" },
+    { photo: "assets/hero-pizza.webp", title: "Share a slice", line: "Good food goes further with company.", alt: "Sliced cheese pizza on a wooden board" },
+    { photo: "assets/hero-friends.webp", title: "Pick up a controller", line: "Settle in for a longer session.", alt: "Two people holding game controllers in front of a football game" }
+  ],
+
+  // Your product images. cut: true is for pictures with a see-through background.
+  products: [
+    { photo: "assets/products/cappuccino.webp", name: "Cappuccino", cut: true },
+    { photo: "assets/products/matcha-photo.webp", name: "Iced matcha latte" },
+    { photo: "assets/products/chocolate-croissant.webp", name: "Chocolate croissant", cut: true },
+    { photo: "assets/products/black-coffee-photo.webp", name: "Black coffee" },
+    { photo: "assets/products/sour-cream-pretzel.webp", name: "Sour cream pretzel", cut: true },
+    { photo: "assets/products/almond-croissant-photo.webp", name: "Almond croissant" },
+    { photo: "assets/products/espresso.webp", name: "Espresso", cut: true },
+    { photo: "assets/products/latte-art-photo.webp", name: "Latte art" },
+    { photo: "assets/products/butter-pretzel.webp", name: "Butter pretzel", cut: true },
+    { photo: "assets/products/iced-matcha.webp", name: "Matcha over ice", cut: true }
+  ],
+
+  // Food photo wall: [file in assets/stock, name, group]. Delete any line for food you do not serve.
+  food: [
+    ["pizza","Pizza","Meals"],["hotchoc","Hot chocolate","Drinks"],["fries","Loaded fries","Snacks"],["cheesecake","Cheesecake","Sweets"],
+    ["burger","Burger","Meals"],["mojito","Mint cooler","Drinks"],["nachos","Nachos","Snacks"],["waffle","Waffles","Sweets"],
+    ["pasta","Pasta","Meals"],["smoothie","Smoothies","Drinks"],["momo","Momos","Snacks"],["brownie","Brownies","Sweets"],
+    ["noodles","Noodles","Meals"],["iced","Iced coffee","Drinks"],["sandwich","Grilled sandwich","Snacks"],["donut","Doughnuts","Sweets"],
+    ["salad","Salad bowl","Meals"],["shake","Chocolate shake","Drinks"],["wrap","Wraps","Snacks"],["pancake","Pancakes","Sweets"],
+    ["tea","Iced tea","Drinks"],["wings","Wings","Snacks"],["icecream","Sundae","Sweets"],["cookies","Cookies","Sweets"],
+    ["latte","Latte","Drinks"],["toast","Avocado toast","Snacks"],["dessert","Brownie and ice cream","Sweets"],["chai","Black tea","Drinks"]
+  ],
+
+  // Swipeable pairings: food photo, game photo.
+  pairs: [
+    { title: "Latte and a slow game of chess", photos: [["assets/stock/latte.webp","Two lattes on a wooden table"],["assets/stock/chess.webp","Wooden chess set mid-game"]] },
+    { title: "Fries and a frame of pool", photos: [["assets/stock/fries.webp","Basket of seasoned fries"],["assets/stock/pool.webp","Player lining up a shot on a pool table"]] },
+    { title: "Burger and a PS5 session", photos: [["assets/stock/burger.webp","Cheeseburger with lettuce and tomato"],["assets/stock/ps5.webp","White PS5 console with its controller"]] },
+    { title: "Shake and a hand of cards", photos: [["assets/stock/shake.webp","Chocolate milkshake topped with a cookie"],["assets/stock/cards.webp","Playing cards spread out face up"]] },
+    { title: "Cake and a long board game", photos: [["assets/stock/cake.webp","Chocolate layer cake"],["assets/stock/board.webp","Board game with dice and wooden pieces"]] }
+  ],
+
+  phone: "",       // with country code, e.g. "+91 98765 43210". Turns on every call and WhatsApp button.
+  instagram: "",   // full link, e.g. "https://instagram.com/yourhandle"
+  email: "",
+
+  address: "Ground floor, 1/G, 4th Main Road, near RV College of Architecture, Banashankari 6th Stage, 4th Block, Bengaluru, Karnataka 560109, India",
+  plusCode: "VGH7+GM Bengaluru",
+  lat: 12.8787774, lng: 77.5142027,
+  maps: "https://maps.app.goo.gl/6FkPi6QNE1MaZB1JA",
+
+  hoursConfirmed: false,   // set to true once the times below are right
+  hours: {                 // 24-hour clock, India time. Use null for a closed day.
+    Monday: ["08:00","23:00"], Tuesday: ["08:00","23:00"], Wednesday: ["08:00","23:00"], Thursday: ["08:00","23:00"],
+    Friday: ["08:00","23:00"], Saturday: ["08:00","23:00"], Sunday: ["08:00","23:00"]
+  },
+
+  // Gaming zone. photo: "" shows an empty photo slot.
+  zone: [
+    { title: "Pool table", photo: "assets/hero-pool.webp", alt: "Pool table with green cloth and carved dark wood legs", text: "A full table with green cloth and carved legs, a few steps from your seat. [POOL RATE AND RULES]" },
+    { title: "PS5 stations", photo: "assets/stock/ps5.webp", alt: "White PS5 console with its controller", text: "[NUMBER OF CONSOLES] with [NUMBER OF CONTROLLERS PER STATION]. Settle in for a longer session." }
+  ],
+
+  // type: "PS5" or "Table games".  modes: "Multiplayer", "Solo" or both.
+  games: [
+    { name: "GTA 6", type: "PS5", modes: ["Solo"] },
+    { name: "[PS5 GAME 2]", type: "PS5", modes: ["Multiplayer"] },
+    { name: "[PS5 GAME 3]", type: "PS5", modes: ["Multiplayer","Solo"] },
+    { name: "[PS5 GAME 4]", type: "PS5", modes: ["Solo"] },
+    { name: "Pool", type: "Table games", modes: ["Multiplayer"] },
+    { name: "Block tower", type: "Table games", modes: ["Multiplayer"] },
+    { name: "[BOARD GAME]", type: "Table games", modes: ["Multiplayer"] },
+    { name: "[CARD GAME]", type: "Table games", modes: ["Multiplayer"] }
+  ],
+
+  prices: [
+    { title: "Hourly play", price: "[PER HOUR RATE]", text: "Pay for the time you play." },
+    { title: "Food and play combo", price: "[COMBO PRICE]", text: "[WHAT THE COMBO INCLUDES]" },
+    { title: "Student pass", price: "[STUDENT PRICE]", text: "[STUDENT ID RULES]" },
+    { title: "Group or party", price: "[GROUP PRICE]", text: "[GROUP SIZE AND WHAT IS INCLUDED]" }
+  ],
+
+  // Each row: [name, price, diet].  diet: "veg", "nonveg" or "" if not marked yet.
+  menuPdf: "",     // e.g. "assets/menu.pdf"
+  // One photo per category, shown beside the list. Free stock photos for now.
+  menuPhotos: {
+    "Hot coffee": "assets/stock/coffee.webp", "Cold coffee": "assets/stock/iced.webp", "Shakes and coolers": "assets/stock/shake.webp",
+    "Snacks": "assets/stock/sandwich.webp", "Mains": "assets/stock/pasta.webp", "Desserts": "assets/stock/dessert.webp", "Gamer combos": "assets/stock/burger.webp"
+  },
+  menu: {
+    "Hot coffee":        [["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""]],
+    "Cold coffee":       [["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""]],
+    "Shakes and coolers":[["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""]],
+    "Snacks":            [["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""]],
+    "Mains":             [["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""]],
+    "Desserts":          [["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""]],
+    "Gamer combos":      [["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""],["[ITEM NAME]","[PRICE IN RUPEES]",""]]
+  },
+
+  bookingFacts: [["How to book","[WALK-IN, WHATSAPP BOOKING, OR BOTH]"],["Players per PS5","[MAXIMUM PLAYERS]"]],
+
+  events: [
+    { name: "[EVENT NAME]", date: "[DATE]", prize: "[PRIZE]" },
+    { name: "[EVENT NAME]", date: "[DATE]", prize: "[PRIZE]" },
+    { name: "[EVENT NAME]", date: "[DATE]", prize: "[PRIZE]" }
+  ],
+
+  // Add video: "assets/file.mp4" to make a tile play a clip when opened.
+  gallery: [
+    { photo: "assets/room.webp", video: "assets/pool-room.mp4", label: "Café floor", alt: "Pool table, counter and tables seen across the wooden café floor" },
+    { photo: "assets/sign.webp", label: "Our sign", alt: "Lit sign reading The Sacred Bean in Kannada and English", whole: true },
+    { photo: "assets/counter.webp", label: "Counter", alt: "Wood-panelled counter hung with a marigold garland", tall: true },
+    { photo: "assets/seating.webp", video: "assets/seating.mp4", label: "Bench seating", alt: "Bench and wooden tables against pampas-grass wallpaper" },
+    { photo: "assets/pool.webp", video: "assets/pool-table.mp4", label: "Pool table", alt: "Pool table with green cloth and carved legs" },
+    { photo: "assets/led.webp", video: "assets/led-room.mp4", label: "Blue room", alt: "Ceiling edged with a bright blue LED strip" },
+    { photo: "assets/terrace.webp", label: "Outdoor tables", alt: "Black and cane chairs around an outdoor table" },
+    { photo: "assets/frontage.webp", video: "assets/frontage.mp4", label: "Entrance", alt: "Café entrance below an outside staircase" }
+  ],
+
+  faqs: [
+    ["Do I need to book, or can I walk in?", "[WALK-IN, WHATSAPP BOOKING, OR BOTH]"],
+    ["Is there a time limit?", "[TIME LIMIT PER SESSION]"],
+    ["Can I eat near the consoles?", "[FOOD NEAR CONSOLES RULE]"],
+    ["Is there an age limit for some games?", "[AGE POLICY FOR 18+ GAMES]"],
+    ["How can I pay?", "[PAYMENT METHODS]"],
+    ["Is there parking?", "[PARKING]"],
+    ["Is there Wi-Fi?", "[WI-FI]"],
+    ["Do you deliver?", "Not yet. You can dine in or use kerbside pickup."]
+  ]
+};
+/* ========================== END CONFIG ============================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const txt = s => esc(s).replace(/\[[^\]]+\]/g, m => `<mark>${m}</mark>`);
+const waDigits = CONFIG.phone.replace(/\D/g, "");
+const waUrl = msg => `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
+const waButton = (label, msg) => waDigits
+  ? `<a class="btn" href="${esc(waUrl(msg))}" target="_blank" rel="noopener">${label}</a>`
+  : `<span class="btn wait">${label} <mark>[PHONE]</mark></span>`;
+
+/* ---- Simple content ---- */
+$("plus").textContent = CONFIG.plusCode;
+document.querySelectorAll("[data-address]").forEach(e => e.textContent = CONFIG.address);
+document.querySelectorAll("[data-maps]").forEach(e => Object.assign(e, { href: CONFIG.maps, target: "_blank", rel: "noopener" }));
+$("map").src = `https://www.google.com/maps?q=${CONFIG.lat},${CONFIG.lng}&z=17&output=embed`;
+
+const slot = `<div class="slot"><mark>[PHOTO]</mark></div>`;
+$("zone").innerHTML = CONFIG.zone.map(z => `<article><figure>${z.photo ? `<img src="${esc(z.photo)}" alt="${esc(z.alt)}" loading="lazy">` : slot}</figure><div class="txt"><h3>${txt(z.title)}</h3><p>${txt(z.text)}</p><a class="btn main" href="#book">Book a slot</a></div></article>`).join("");
+$("products").innerHTML = CONFIG.products.map(p => `<li><figure${p.cut ? ' class="cut"' : ""}><img src="${esc(p.photo)}" alt="" loading="lazy"></figure><h3>${txt(p.name)}</h3></li>`).join("");
+$("prices").innerHTML = CONFIG.prices.map(p => `<article><h3>${txt(p.title)}</h3><p class="amt">${txt(p.price)}</p><p>${txt(p.text)}</p></article>`).join("");
+$("facts").innerHTML = CONFIG.bookingFacts.map(([k, v]) => `<li><span>${txt(k)}</span><span>${txt(v)}</span></li>`).join("");
+$("event-list").innerHTML = CONFIG.events.map(e => `<li><h3>${txt(e.name)}</h3><span>${txt(e.date)}</span><span>Prize: ${txt(e.prize)}</span>${waButton("Register on WhatsApp", `Hi, I would like to register for ${e.name} on ${e.date}.`)}</li>`).join("");
+$("group-btn").innerHTML = waButton("Enquire on WhatsApp", "Hi, I would like to ask about a group booking at The Sacred Bean.");
+$("faqs").innerHTML = CONFIG.faqs.map(([q, a]) => `<details><summary>${txt(q)}</summary><p>${txt(a)}</p></details>`).join("");
+$("contact").innerHTML = [
+  waDigits ? `<a href="tel:+${waDigits}">Call ${esc(CONFIG.phone)}</a>` : "Call <mark>[PHONE]</mark>",
+  waDigits ? `<a href="${esc(waUrl("Hi, I have a question for The Sacred Bean."))}" target="_blank" rel="noopener">WhatsApp</a>` : "WhatsApp <mark>[PHONE]</mark>",
+  CONFIG.instagram ? `<a href="${esc(CONFIG.instagram)}" target="_blank" rel="noopener">Instagram</a>` : "Instagram <mark>[INSTAGRAM URL]</mark>",
+  CONFIG.email ? `<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>` : "Email <mark>[EMAIL]</mark>"
+].map(x => `<li>${x}</li>`).join("");
+
+/* ---- Front page slides: move by themselves unless paused or the visitor prefers less motion ---- */
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("slides").innerHTML = CONFIG.slides.map((x, i) => `<div class="slide"><img data-src="${esc(x.photo)}" alt="${esc(x.alt)}"><div class="words"><div class="wrap">${i ? `<p class="big">${esc(x.title)}</p>` : `<h1>${esc(x.title)}</h1>`}<div>${i ? "" : '<p class="status" id="status"></p>'}<p class="line">${esc(x.line)}</p><div class="row"><a class="btn main" href="#book">Book a slot</a><a class="btn" href="#menu">View menu</a><a class="btn" href="${esc(CONFIG.maps)}" target="_blank" rel="noopener">Get directions</a></div></div></div></div></div>`).join("");
+$("dots").innerHTML = CONFIG.slides.map((x, i) => `<button aria-label="Slide ${i + 1}: ${esc(x.title)}"><i></i></button>`).join("");
+const slides = [...$("slides").children];
+let at = 0, playing = !calm, timer;
+const load = i => { const m = slides[i % slides.length].firstChild; if (!m.src) m.src = m.dataset.src; };
+function showSlide(i) {
+  at = (i + slides.length) % slides.length;
+  load(at); load(at + 1);
+  slides.forEach((x, n) => x.classList.toggle("on", n === at));
+  [...$("dots").children].forEach((b, n) => b.setAttribute("aria-current", n === at));
+  setPlaying(playing);
+}
+function setPlaying(on) {
+  playing = on;
+  $("hero").classList.toggle("playing", on);
+  $("pause").textContent = on ? "Pause" : "Play";
+  clearInterval(timer);
+  if (on) timer = setInterval(() => { if (!document.hidden) showSlide(at + 1); }, 6000);
+}
+$("prev").addEventListener("click", () => showSlide(at - 1));
+$("next").addEventListener("click", () => showSlide(at + 1));
+$("pause").addEventListener("click", () => setPlaying(!playing));
+$("dots").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showSlide([...$("dots").children].indexOf(b)); });
+let touchX = null;
+$("hero").addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, { passive: true });
+$("hero").addEventListener("touchend", e => { const d = e.changedTouches[0].clientX - touchX; if (Math.abs(d) > 50) showSlide(at + (d < 0 ? 1 : -1)); }, { passive: true });
+showSlide(0);
+
+/* ---- Pairings and swipe-row arrows ---- */
+$("pairs").innerHTML = CONFIG.pairs.map(p => `<li><div>${p.photos.map(([u, a]) => `<img src="${esc(u)}" alt="${esc(a)}" loading="lazy">`).join("")}</div><h3>${txt(p.title)}</h3></li>`).join("");
+document.querySelectorAll("[data-swipe]").forEach(b => b.addEventListener("click", () => {
+  const row = $(b.dataset.swipe), step = row.firstChild.offsetWidth + 20;
+  row.scrollBy({ left: b.dataset.dir * step * Math.max(1, Math.floor(row.clientWidth / step)), behavior: calm ? "auto" : "smooth" });
+}));
+
+/* ---- Hours, always in India time ---- */
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+const nice = t => { const h = +t.slice(0, 2), m = t.slice(3); return `${h % 12 || 12}${m === "00" ? "" : ":" + m} ${h % 24 < 12 ? "AM" : "PM"}`; };
+const istNow = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", weekday: "long", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { day: DAYS.indexOf(p.weekday), min: +p.hour * 60 + +p.minute, date: `${p.year}-${p.month}-${p.day}`, year: p.year };
+};
+function openState({ day, min }, hours) {
+  const today = hours[DAYS[day]];
+  if (today && min >= mins(today[0]) && min < mins(today[1])) return { open: true, text: `Open now, until ${nice(today[1])}` };
+  for (let i = 0; i < 8; i++) {
+    const d = DAYS[(day + i) % 7], h = hours[d];
+    if (h && (i > 0 || min < mins(h[0]))) return { open: false, text: `Closed now, opens ${i === 0 ? "today" : i === 1 ? "tomorrow" : d} at ${nice(h[0])}` };
+  }
+  return { open: false, text: "Closed" };
+}
+const confirmTag = CONFIG.hoursConfirmed ? "" : " <mark>[CONFIRM HOURS]</mark>";
+function showHours() {
+  const now = istNow(), s = openState(now, CONFIG.hours);
+  $("status").className = "status" + (s.open ? " open" : "");
+  $("status").innerHTML = `<i></i>${s.text}${confirmTag}`;
+  $("hours").innerHTML = Object.entries(CONFIG.hours).map(([d, h]) => `<tr${d === DAYS[now.day] ? ' class="now"' : ""}><th scope="row">${d}</th><td>${h ? `${nice(h[0])} to ${nice(h[1])}` : "Closed"}</td></tr>`).join("");
+  const t = CONFIG.hours[DAYS[now.day]];
+  $("foot-hours").innerHTML = `Today: ${t ? `${nice(t[0])} to ${nice(t[1])}` : "closed"}${confirmTag}`;
+  $("year").textContent = now.year;
+  document.forms[0].date.min = now.date;
+}
+showHours(); setInterval(showHours, 60000);
+$("hours-note").innerHTML = confirmTag;
+
+/* ---- Game library ---- */
+const FILTERS = ["All", "PS5", "Table games", "Multiplayer", "Solo"];
+let filter = "All";
+$("filters").innerHTML = FILTERS.map(f => `<button type="button" aria-pressed="${f === filter}">${f}</button>`).join("");
+function showGames() {
+  const q = $("q").value.trim().toLowerCase();
+  const hits = CONFIG.games.filter(g => (filter === "All" || g.type === filter || g.modes.includes(filter)) && g.name.toLowerCase().includes(q));
+  $("game-list").innerHTML = hits.map(g => `<li><strong>${txt(g.name)}</strong><span>${esc([g.type, ...g.modes].join(", "))}</span></li>`).join("");
+  $("game-none").textContent = hits.length ? "" : "No games match. Try another name or filter.";
+}
+$("q").addEventListener("input", showGames);
+$("filters").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  filter = e.target.textContent;
+  for (const b of $("filters").children) b.setAttribute("aria-pressed", b === e.target);
+  showGames();
+});
+showGames();
+
+/* ---- Menu tabs ---- */
+const cats = Object.keys(CONFIG.menu);
+$("tabs").innerHTML = cats.map((c, i) => `<button role="tab" id="tab${i}" aria-controls="panel">${esc(c)}</button>`).join("");
+const dietName = { veg: "Veg", nonveg: "Non-veg" };
+function showTab(i) {
+  [...$("tabs").children].forEach((b, n) => { b.setAttribute("aria-selected", n === i); b.tabIndex = n === i ? 0 : -1; });
+  $("panel").setAttribute("aria-labelledby", "tab" + i);
+  $("menu-photo").src = CONFIG.menuPhotos[cats[i]] || "assets/seating.webp";
+  $("items").innerHTML = CONFIG.menu[cats[i]].map(([n, p, d]) => `<li><i class="diet ${dietName[d] ? d : ""}" role="img" aria-label="${dietName[d] || "Veg or non-veg not marked yet"}"></i><span>${txt(n)}</span><span class="price">${txt(p)}</span></li>`).join("");
+}
+$("tabs").addEventListener("click", e => { const i = [...$("tabs").children].indexOf(e.target); if (i >= 0) showTab(i); });
+$("tabs").addEventListener("keydown", e => {
+  const n = cats.length, i = [...$("tabs").children].indexOf(document.activeElement);
+  const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault(); showTab(to); $("tabs").children[to].focus();
+});
+showTab(0);
+$("unset-key").hidden = cats.every(c => CONFIG.menu[c].every(r => dietName[r[2]]));
+if (CONFIG.menuPdf) document.querySelector(".key").insertAdjacentHTML("afterend", `<p style="margin-top:24px"><a class="btn" href="${esc(CONFIG.menuPdf)}" download>Download menu (PDF)</a></p>`);
+
+/* ---- Booking form ---- */
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), now = istNow();
+  const h = CONFIG.hours[DAYS[new Date(f.date + "T00:00Z").getUTCDay()]], m = mins(f.time);
+  let problem = "";
+  if (!f.name.trim()) problem = "Please enter your name.";
+  else if (f.date === now.date && m <= now.min) problem = "That time has already passed. Pick a later time.";
+  else if (!h) problem = "We are closed that day. Pick another date.";
+  else if (m < mins(h[0]) || m >= mins(h[1])) problem = `That day we are open ${nice(h[0])} to ${nice(h[1])}. Pick a time in between.`;
+  else if (!waDigits) problem = "WhatsApp booking is not switched on yet: the café's number still has to be added.";
+  $("form-msg").textContent = problem;
+  if (problem) return;
+  const msg = [`Hi, I would like to book a slot at The Sacred Bean.`, `Name: ${f.name.trim()}`, `Phone: ${f.phone}`, `Date: ${f.date}`, `Time: ${nice(f.time)}`, `Players: ${f.players}`, `Game: ${f.kind}`, f.notes.trim() && `Notes: ${f.notes.trim()}`].filter(Boolean).join("\n");
+  const a = Object.assign(document.createElement("a"), { href: waUrl(msg), target: "_blank", rel: "noopener", textContent: "Open it here." });
+  $("form-msg").append("Your message is ready in WhatsApp. Press send there to finish. Nothing opened? ", a);
+  a.click();
+});
+
+/* ---- Photo and video viewer, shared by gallery, food wall and intro ---- */
+function openBox({ photo, video, label, alt = "" }) {
+  $("stage").innerHTML = video ? `<video src="${esc(video)}" poster="${esc(photo)}" controls autoplay playsinline muted></video>` : `<img src="${esc(photo)}" alt="${esc(alt)}">`;
+  $("cap").textContent = label;
+  $("box").showModal();
+  mini.pause();
+}
+$("close").addEventListener("click", () => $("box").close());
+$("box").addEventListener("click", e => { if (e.target === $("box")) $("box").close(); });
+$("box").addEventListener("close", () => { miniHome(); $("stage").innerHTML = ""; settle(); });
+
+$("gal").innerHTML = CONFIG.gallery.map((g, i) => `<li class="${g.tall ? "tall" : g.whole ? "whole" : ""}"><button class="tile" data-i="${i}" aria-label="${g.video ? "Play video" : "Enlarge photo"}: ${esc(g.label)}"><img src="${esc(g.photo)}" alt="${esc(g.alt)}" loading="lazy"><em>${esc(g.label)}${g.video ? " (video)" : ""}</em></button></li>`).join("");
+$("gal").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openBox(CONFIG.gallery[b.dataset.i]); });
+
+/* ---- Food wall ---- */
+const FOOD = ["All", ...new Set(CONFIG.food.map(f => f[2]))];
+$("food-filters").innerHTML = FOOD.map((f, i) => `<button type="button" aria-pressed="${!i}">${esc(f)}</button>`).join("");
+$("food-list").innerHTML = CONFIG.food.map(([p, n, g]) => `<li data-g="${esc(g)}"><button class="tile" aria-label="Enlarge photo: ${esc(n)}"><img src="assets/stock/${esc(p)}.webp" alt="" loading="lazy"><em>${esc(n)}</em></button></li>`).join("");
+$("food-filters").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  for (const b of $("food-filters").children) b.setAttribute("aria-pressed", b === e.target);
+  for (const li of $("food-list").children) li.hidden = e.target.textContent !== "All" && li.dataset.g !== e.target.textContent;
+});
+$("food-list").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openBox({ photo: b.firstChild.getAttribute("src"), label: b.textContent, alt: b.textContent }); });
+
+/* ---- Header, mobile menu, floating button and corner intro ---- */
+const setNav = on => { $("nav").classList.toggle("on", on); $("toggle").setAttribute("aria-expanded", on); $("toggle").setAttribute("aria-label", on ? "Close menu" : "Open menu"); $("burger").setAttribute("d", on ? "M5 5l14 14M19 5 5 19" : "M3 6h18M3 12h18M3 18h18"); };
+$("toggle").addEventListener("click", () => setNav(!$("nav").classList.contains("on")));
+$("nav").addEventListener("click", e => { if (e.target.closest("a")) setNav(false); });
+addEventListener("keydown", e => { if (e.key === "Escape" && $("nav").classList.contains("on")) { setNav(false); $("toggle").focus(); } });
+
+let miniOff = false;
+try { miniOff = sessionStorage.getItem("intro") === "closed"; } catch {}
+const mini = $("mini-video"), seen = new Set([$("hero")]);
+function settle() {
+  const show = !miniOff && seen.size === 0;
+  $("float").classList.toggle("hide", seen.size > 0);
+  $("mini").classList.toggle("on", show);
+  if (show && !calm && !navigator.connection?.saveData && !$("box").open) mini.play().catch(() => {}); else mini.pause();
+}
+const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); settle(); }, { rootMargin: "-35% 0px 0px 0px" });
+io.observe($("hero")); io.observe($("book")); io.observe(document.querySelector("footer"));
+// "Show more" moves the same video into the viewer, so it is only downloaded once.
+$("mini-more").addEventListener("click", () => {
+  $("stage").append(mini);
+  Object.assign(mini, { controls: true, muted: false, loop: false, currentTime: 0 });
+  mini.removeAttribute("aria-hidden");
+  $("cap").textContent = "Welcome to The Sacred Bean";
+  $("box").showModal();
+  mini.play().catch(() => {});
+});
+$("mini-close").addEventListener("click", () => { miniOff = true; try { sessionStorage.setItem("intro", "closed"); } catch {} settle(); });
+const miniHome = () => {
+  if (mini.parentElement === $("mini")) return;
+  Object.assign(mini, { controls: false, muted: true, loop: true });
+  mini.setAttribute("aria-hidden", "true");
+  $("mini").prepend(mini);
+};
+const paintHeader = () => $("header").classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", paintHeader, { passive: true }); paintHeader();
+
+/* ---- Search engine data, built from CONFIG so it never disagrees with the page ---- */
+const ld = { "@context": "https://schema.org", "@type": "CafeOrCoffeeShop", name: "The Sacred Bean",
+  description: "Café and gaming lounge in Banashankari 6th Stage, Bengaluru.",
+  address: { "@type": "PostalAddress", streetAddress: "Ground floor, 1/G, 4th Main Road, near RV College of Architecture, Banashankari 6th Stage, 4th Block", addressLocality: "Bengaluru", addressRegion: "Karnataka", postalCode: "560109", addressCountry: "IN" },
+  geo: { "@type": "GeoCoordinates", latitude: CONFIG.lat, longitude: CONFIG.lng }, hasMap: CONFIG.maps };
+if (waDigits) ld.telephone = "+" + waDigits;
+if (CONFIG.instagram) ld.sameAs = [CONFIG.instagram];
+if (CONFIG.hoursConfirmed) ld.openingHoursSpecification = Object.entries(CONFIG.hours).filter(([, h]) => h).map(([d, h]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: d, opens: h[0], closes: h[1] }));
+document.head.append(Object.assign(document.createElement("script"), { type: "application/ld+json", textContent: JSON.stringify(ld) }));
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Source material the live pages do not load. Keeps the deployment small.
+pics
+video
+product-images 
+posters
+logo.jpeg
+old-design.html
+.DS_Store
