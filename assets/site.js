@@ -115,11 +115,11 @@ if ($("menu-list")) {
 }
 
 /* ---- Play ---- */
-const bookUrl = k => `book.html?game=${encodeURIComponent(k)}`;
-if ($("zones")) $("zones").innerHTML = CONFIG.zones.map(z => `<article><img src="${esc(z.photo)}" alt="${esc(z.alt)}"><div class="txt"><h3>${esc(z.title)}</h3><p>${esc(z.text)}</p><a class="btn go" href="${bookUrl(z.book)}">Book ${esc(z.title)}</a></div></article>`).join("");
+const bookUrl = k => waUrl(k ? `Hi, I would like to book ${k} at The Sacred Bean.` : "Hi, I would like to book at The Sacred Bean.");
+if ($("zones")) $("zones").innerHTML = CONFIG.zones.map(z => `<article><img src="${esc(z.photo)}" alt="${esc(z.alt)}"><div class="txt"><h3>${esc(z.title)}</h3><p>${esc(z.text)}</p><a class="btn go" href="${esc(bookUrl(z.book))}" target="_blank" rel="noopener">Book ${esc(z.title)}</a></div></article>`).join("");
 if ($("games")) {
   const home = $("games").hasAttribute("data-teaser");
-  const showGames = type => { $("games").innerHTML = CONFIG.games.filter(g => home ? g.home : !g.homeOnly && (type === "All" || g.type === type)).map(g => `<li><figure${g.cover ? ' class="box"' : ""}><img src="${esc(g.photo)}" alt="" loading="lazy"></figure><div class="t"><h3>${esc(g.name)}</h3><small>${esc(g.players)}</small><p>${esc(g.text)}</p><a href="${bookUrl(g.book)}" aria-label="Book ${esc(g.name)}">Book this</a></div></li>`).join(""); };
+  const showGames = type => { $("games").innerHTML = CONFIG.games.filter(g => home ? g.home : !g.homeOnly && (type === "All" || g.type === type)).map(g => `<li><figure${g.cover ? ' class="box"' : ""}><img src="${esc(g.photo)}" alt="" loading="lazy"></figure><div class="t"><h3>${esc(g.name)}</h3><small>${esc(g.players)}</small><p>${esc(g.text)}</p><a href="${esc(bookUrl(g.book))}" target="_blank" rel="noopener" aria-label="Book ${esc(g.name)}">Book this</a></div></li>`).join(""); };
   showGames("All");
   if ($("game-filters")) {
     $("game-filters").innerHTML = ["All", ...new Set(CONFIG.games.map(g => g.type))].map((t, i) => `<button aria-pressed="${!i}">${esc(t)}</button>`).join("");
