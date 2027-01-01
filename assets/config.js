@@ -5,7 +5,7 @@
    is ever shown to visitors.
    ===================================================================== */
 const CONFIG = {
-  phone: "",       // STILL NEEDED. With country code, e.g. "+91 98765 43210". Turns on WhatsApp booking and calls.
+  phone: "+91 91806 01643",       // With country code, e.g. "+91 98765 43210". Turns on WhatsApp booking and calls.
   instagram: "",   // STILL NEEDED. Full link.
   email: "",       // Optional.
 
